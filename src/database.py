@@ -51,6 +51,17 @@ def create_tables():
             FOREIGN KEY (user_id) REFERENCES users(id)
         )
     """)
+    # Maintenance records table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS maintenance_records (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            equipment_id INTEGER NOT NULL,
+            maintenance_status TEXT NOT NULL,
+            remarks TEXT,
+            updated_at TEXT NOT NULL,
+            FOREIGN KEY (equipment_id) REFERENCES equipment(id)
+        )
+    """)
 
     conn.commit()
     conn.close()
